@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="8-сынып алгебра: квадрат теңдеулерді қайталауға арналған жаңа жылдық сайыс ойындары. Сәттілік дөңгелегі, Платформа жарысы, Өз ойыным, Арқан тартыс."><meta property="og:title" content="Жаңа жылдық сайыс: квадрат теңдеулер"><meta property="og:description" content="8-сынып алгебра. Топтық төрт ойын."><meta name="theme-color" content="#12305a"><title>Квадрат теңдеулер: жаңа жылдық сайыс</title>
+<style>
+:root{--ink:#1c2b4a;--mut:#56627c;--paper:#fbfcfe;--grid:#dfe8f3;--card:#fff;--line:#b9c6d9;--red:#c8323c;--ok:#1d7a4c;--t0:#1f5fbf;--t1:#b3202c;--t2:#1b6b3f;--t3:#8a2f86}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:500 clamp(18px,1.4vw,27px)/1.35 "Times New Roman",Times,"Liberation Serif",serif;color:var(--ink);background:#12305a linear-gradient(#0d2347,#1d4a7d 75%,#3a6fa3) fixed;display:flex;flex-direction:column;min-height:100vh}
+button,select,input{font:inherit;color:var(--ink)}
+button{cursor:pointer;border:2px solid var(--ink);background:var(--card);border-radius:8px;padding:.45em .9em;min-height:44px;font-weight:650;touch-action:manipulation}
+button:hover:not(:disabled){background:#e8eff9}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:#b3202c;border-color:#b3202c;color:#fff}button.main:hover:not(:disabled){background:#931722}
+:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.math{font-family:"Times New Roman",Times,"Liberation Serif",serif;font-weight:500}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}
+.f>span:first-child{border-bottom:.07em solid;padding:0 .2em .05em}.f>span:last-child{padding:.05em .2em 0}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:var(--card);position:relative;z-index:2}
+#teams{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.tm{display:flex;align-items:center;gap:6px;border:2px solid var(--c);border-radius:8px;padding:2px 4px 2px 10px;background:#fff}
+.tm b{color:var(--c)}.tm output{font-weight:800;font-size:1.3em;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.tm button{border:0;padding:0;width:36px;min-height:40px;background:none;font-size:1.1em}
+main{flex:1 0 auto;position:relative;z-index:1;color:#fff;display:flex;flex-direction:column;padding:44px 18px 18px;width:100%;max-width:1800px;margin:0 auto}
+h1{font-size:clamp(28px,3.4vw,60px);line-height:1.1;margin:.2em 0;font-weight:800;text-wrap:balance}h2{margin:0 0 .5em;font-size:1.5em;line-height:1.2}
+p{margin:.3em 0}
+.setup{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0 22px}
+.setup label{display:grid;gap:3px;font-size:.9em;color:#e4eefb}.panel .setup label{color:var(--mut)}
+.setup input,select{border:2px solid var(--line);border-radius:8px;padding:.4em .6em;background:#fff;min-height:44px}
+.setup input{width:11em;border-color:var(--c)}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.games button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:18px;gap:8px;font-weight:500;background:#fff}
+.games svg{width:100%;height:clamp(90px,14vh,170px)}.games strong{font-size:1.25em}.games span{color:var(--mut);font-size:.9em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;flex:1;align-items:center}
+#wheelbox{position:relative;width:min(100%,74vh);margin:auto;aspect-ratio:1;contain:layout}main{overflow:clip}#spin{border:4px solid #f2c14e!important}#spin:disabled{opacity:1;color:#fff}
+#wheel{width:100%;display:block;transition:transform 4.6s cubic-bezier(.12,.75,.12,1)}
+#ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;border:18px solid transparent;border-top:34px solid #f2c14e;border-bottom:0}
+#spin{position:absolute;inset:0;margin:auto;width:24%;height:24%;border-radius:50%;padding:0;font-size:1.05em}
+.panel,.side,dialog,.games button{color:var(--ink)}
+.panel{background:var(--card);border:3px solid #f2c14e;border-radius:12px;padding:clamp(16px,2vw,34px)}
+.q{font-size:clamp(24px,2.5vw,46px);line-height:1.3;margin:.3em 0 .6em;text-wrap:pretty}
+.a{font-size:clamp(20px,2vw,36px);border-left:0;background:#e6f3ec;border-radius:8px;padding:.5em .7em;margin:0 0 .8em}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tb{background:var(--c);border-color:var(--c);color:#fff}.tb:hover:not(:disabled){background:var(--c);filter:brightness(1.15)}
+.clock{font-weight:800;font-variant-numeric:tabular-nums;font-size:1.4em;min-width:3ch}.clock.low{color:var(--red)}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;flex:1;grid-template-rows:auto repeat(4,1fr)}
+.board div{background:#1b6b3f;color:#fff;border-radius:8px;padding:.5em;text-align:center;font-weight:700;display:grid;place-items:center;line-height:1.2;overflow-wrap:anywhere}
+.board button{font-size:clamp(24px,3vw,54px);font-weight:800;min-height:64px}.board button:disabled{opacity:.35;background:#e3e9f2;border-color:var(--line)}
+dialog{border:4px solid #f2c14e;border-radius:14px;width:min(1100px,94vw);padding:clamp(18px,2.6vw,42px);color:var(--ink)}dialog::backdrop{background:#1c2b4ab0}
+#scene{width:100%;height:35vh;min-height:190px;background:linear-gradient(#0a1c3b,#2f619b);border:2px solid #f2c14e;border-radius:12px;display:block}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;flex:1}
+.side{border:3px solid var(--c);border-radius:12px;background:#fff;padding:12px 16px;display:flex;flex-direction:column;min-width:0}
+.side h3{margin:0;color:var(--c);display:flex;justify-content:space-between;gap:8px}
+.side .q{font-size:clamp(22px,2.4vw,46px);margin:.25em 0 .45em;min-height:2.6em;line-height:1.25;display:flex;align-items:center}.side .q>span{min-width:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+.opts button{border-color:var(--c);font-size:clamp(19px,1.95vw,38px);min-height:56px;display:flex;align-items:center;gap:.5em;text-align:left;padding:.3em .6em;font-weight:500}
+.opts kbd{font:700 .65em "Times New Roman",Times,serif;border:1.5px solid var(--line);border-radius:5px;padding:.1em .45em;color:var(--mut);flex:none}
+.opts .good{background:#cfead9;opacity:1}.opts .bad{background:#f6d5d7;opacity:1}
+.hero{transition:transform .55s cubic-bezier(.3,.1,.4,1)}.hop{animation:hop .55s ease-out}.shake{animation:shake .4s}
+@keyframes hop{45%{transform:translateY(-46px)}}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#rope{transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+#msg{font-size:1.3em;font-weight:750;min-height:1.6em;margin:.3em 0}
+#mbox{display:flex;align-items:center;border:2px solid #b3202c;border-radius:8px;overflow:hidden}#mbox button{border:0;border-radius:0;padding:.3em .55em;white-space:nowrap;min-height:40px}#mbox button:not(#mus){font-size:1.25em;min-width:40px}#mbox output{min-width:3em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+header button{padding:.4em .7em;white-space:nowrap}#gar,#gar2{position:absolute;left:0;right:0;top:100%;height:34px;pointer-events:none;background:repeat-x 0 0/240px 34px}
+#gar2{animation:tw 1.8s infinite alternate ease-in-out}@keyframes tw{from{opacity:0}to{opacity:1}}
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,105vh)}}
+[hidden]{display:none!important}
+@media(max-width:1000px){.games{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.board{font-size:.75em}}
+@media(max-width:640px){.games,.opts{grid-template-columns:1fr}main{padding:42px 12px 12px}#teams{margin-left:0}.board{grid-template-rows:repeat(6,minmax(64px,1fr));grid-template-columns:2fr repeat(4,1fr);grid-auto-flow:column}.board button{padding:0}header{padding:6px 8px;gap:6px}header button{font-size:.85em;padding:.3em .5em}#mbox{font-size:.85em}#teams{width:100%;gap:6px}.tm{flex:1 1 45%;font-size:.9em;padding-left:6px}.tm b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duel{gap:8px}.opts button{padding:.25em .4em;gap:.35em}.opts kbd{display:none}.side{padding:8px}#scene{height:26vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#snow,#gar2{display:none}#wheel{transition-duration:.4s}.hero,#rope{transition-duration:.01s}}
+</style></head><body>
+<header><button id="home">Ойындар</button><button id="snd" aria-pressed="true">Дыбыс: қосулы</button><div id="mbox" role="group" aria-label="Жаңа жылдық әуен"><button id="mus"></button><button id="mdn" aria-label="Әуен дауысын азайту">−</button><output id="mv" aria-live="polite"></output><button id="mup" aria-label="Әуен дауысын көбейту">+</button></div><div id="teams"></div><div id="gar"></div><div id="gar2"></div></header><div id="snow" aria-hidden="true"></div>
+<main id="app"></main>
+<dialog id="dlg" aria-label="Сұрақ"></dialog>
+<script>
+const DATA={"W": [["8.2.2.1", "Қандай теңдеу квадрат теңдеу деп аталады?", "ax² + bx + c = 0 түріндегі теңдеу; мұндағы a, b, c – сандар, a ≠ 0, x – айнымалы."], ["8.2.2.1", "Квадрат теңдеуде неліктен a ≠ 0 болуы керек?", "a = 0 болса, x² мүшесі жойылып, bx + c = 0 теңдеуі қалады, ол квадрат теңдеу емес."], ["8.2.2.2", "Толымсыз квадрат теңдеудің үш түрін ата.", "ax² = 0;  ax² + bx = 0;  ax² + c = 0."], ["8.2.2.2", "Келтірілген квадрат теңдеу деген не? Мысал келтір.", "Бірінші коэффициенті 1-ге тең теңдеу: x² + px + q = 0. Мысалы, x² − 5x + 6 = 0."], ["8.2.2.3", "Дискриминант формуласын айт. Түбірлер саны оған қалай тәуелді?", "D = b² − 4ac. D > 0 – екі түбір; D = 0 – бір түбір (өзара тең екі түбір); D < 0 – нақты түбірі жоқ."], ["8.2.2.3", "Квадрат теңдеу түбірлерінің формуласын айт.", "x = {−b ± √D|2a},  D ≥ 0."], ["8.2.2.4", "Келтірілген квадрат теңдеу үшін Виет теоремасын тұжырымда.", "x² + px + q = 0 болса, x₁ + x₂ = −p,  x₁ · x₂ = q."], ["8.2.2.4", "x² − 9x + 20 = 0 теңдеуінің түбірлерін Виет теоремасымен ауызша тап.", "4; 5"], ["8.2.1.1", "Квадрат үшмүшенің түбірі деген не?", "Квадрат үшмүшенің мәнін нөлге айналдыратын айнымалының мәні."], ["8.2.1.2", "x² + 6x + 11 үшмүшесінен екімүшенің толық квадратын бөл.", "(x + 3)² + 2"], ["8.2.1.3", "Квадрат үшмүшені көбейткіштерге жіктеу формуласын айт.", "ax² + bx + c = a(x − x₁)(x − x₂); мұндағы x₁, x₂ – үшмүшенің түбірлері."], ["8.2.2.5", "ax² + b|x| + c = 0 теңдеуі қалай шешіледі?", "x² = |x|² болғандықтан, |x| = t, t ≥ 0 алмастыруы енгізіледі. at² + bt + c = 0 шешіліп, |x| = t теңдеуіне оралады."], ["8.2.2.6", "Бөлшек-рационал теңдеуді шешу қадамдарын ата.", "Ортақ бөлімге келтіру → алымын нөлге теңеу → теңдеуді шешу → бөлімі нөлге айналмайтынын тексеру."], ["8.2.2.6", "Бөгде түбір деген не? Ол қайдан пайда болады?", "Түрлендіруден кейін шыққан, бірақ бастапқы теңдеуді қанағаттандырмайтын сан. Мысалы, бөлімді нөлге айналдыратын мән."], ["8.2.2.7", "Биквадрат теңдеу деген не? Ол қандай алмастырумен шешіледі?", "ax⁴ + bx² + c = 0, a ≠ 0. Алмастыру: x² = t, t ≥ 0."], ["8.2.2.7", "x⁴ − 13x² + 36 = 0 теңдеуінің неше түбірі бар? Оларды ата.", "Төрт түбірі бар: ±2; ±3"]], "J": [["Анықтама, түрлері", "8.2.2.1–8.2.2.2", [["3x² − 5x + 2 = 0 теңдеуінің a, b, c коэффициенттерін ата.", "a = 3, b = −5, c = 2"], ["5x² − 20 = 0 теңдеуінің түрін ата және шеш.", "Толымсыз; x = ±2"], ["m-нің қандай мәнінде (m − 3)x² + 4x − 1 = 0 теңдеуі квадрат теңдеу болмайды?", "m = 3"], ["(x − 2)(x + 5) = 3x + 15 теңдеуін стандарт түрге келтір, түрін анықта, шеш.", "x² − 25 = 0, толымсыз; x = ±5"]]], ["Теңдеуді шешу", "8.2.2.3", [["x² − 7x = 0", "0; 7"], ["x² − 6x + 5 = 0", "1; 5"], ["2x² − 5x − 3 = 0", "−{1|2}; 3"], ["k-ның қандай мәндерінде x² + kx + 16 = 0 теңдеуінің бір ғана түбірі бар?", "k = ±8"]]], ["Виет теоремасы", "8.2.2.4", [["x² − 11x + 30 = 0 түбірлерінің қосындысы мен көбейтіндісін тап.", "11 және 30"], ["Түбірлері 3 және −7 болатын келтірілген квадрат теңдеуді құр.", "x² + 4x − 21 = 0"], ["x² − 10x + q = 0 теңдеуінің бір түбірі 4. Екінші түбірін және q-ды тап.", "x₂ = 6, q = 24"], ["x² − 6x + 4 = 0 теңдеуін шешпей, x₁² + x₂² мәнін тап.", "6² − 2 · 4 = 28"]]], ["Квадрат үшмүше", "8.2.1.1–8.2.1.3", [["x² − 2x − 15 үшмүшесінің түбірлерін тап.", "−3; 5"], ["x² − 8x + 19 үшмүшесінен толық квадратты бөл.", "(x − 4)² + 3"], ["2x² + 5x − 3 үшмүшесін көбейткіштерге жікте.", "(2x − 1)(x + 3)"], ["Бөлшекті қысқарт: {x² − x − 6|x² − 9}", "{x + 2|x + 3}"]]], ["Модуль және бөлшек", "8.2.2.5–8.2.2.6", [["x² − 3|x| = 0", "0; ±3"], ["x² − 5|x| + 6 = 0", "±2; ±3"], ["{x² − 4x|x − 4} = 0", "x = 0 (4 – бөгде түбір)"], ["|x² − 5x| − 6 = 0", "−1; 2; 3; 6"]]], ["Келтірілетін теңдеулер", "8.2.2.7", [["x⁴ − 10x² + 9 = 0", "±1; ±3"], ["x⁴ − 3x² − 4 = 0", "±2"], ["x³ − 2x² − 9x + 18 = 0", "2; ±3"], ["(x² + x)² − 8(x² + x) + 12 = 0", "−3; −2; 1; 2"]]]], "Q": [["8.2.2.1", "Қайсысы квадрат теңдеу?", "x² − 4x + 1 = 0", "5x − 7 = 0", "x³ + x = 0", "{2|x} + 1 = 0"], ["8.2.2.1", "−x² + 7x − 4 = 0 теңдеуінде a = ?", "−1", "1", "7", "−4"], ["8.2.2.1", "4x² − 9 = 0 теңдеуінде b = ?", "0", "4", "−9", "9"], ["8.2.2.2", "Қайсысы толымсыз квадрат теңдеу?", "3x² − 12 = 0", "x² + 2x + 1 = 0", "x² − x − 6 = 0", "2x² + 3x − 5 = 0"], ["8.2.2.2", "Қайсысы келтірілген квадрат теңдеу?", "x² − 5x + 6 = 0", "2x² + x − 1 = 0", "3x² − x = 0", "−x² + 4x + 2 = 0"], ["8.2.2.3", "x² − 49 = 0", "±7", "7", "49", "түбірі жоқ"], ["8.2.2.3", "x² + 5x = 0", "−5; 0", "0; 5", "5", "±5"], ["8.2.2.3", "x² + 16 = 0", "түбірі жоқ", "±4", "4", "−4"], ["8.2.2.3", "x² − 4x + 3 = 0", "1; 3", "−3; −1", "2; 3", "1; 4"], ["8.2.2.3", "x² + 2x − 8 = 0", "−4; 2", "−2; 4", "2; 4", "−4; −2"], ["8.2.2.3", "3x² − 2x − 1 = 0 теңдеуінде D = ?", "16", "4", "8", "−8"], ["8.2.2.3", "x² − 6x + 9 = 0 теңдеуінің неше әртүрлі түбірі бар?", "1", "2", "0", "3"], ["8.2.2.3", "2x² + x + 3 = 0", "түбірі жоқ", "−1,5; 1", "−1; 1,5", "1; 3"], ["8.2.2.4", "x² − 8x + 7 = 0 түбірлерінің қосындысы", "8", "−8", "7", "−7"], ["8.2.2.4", "x² + 3x − 10 = 0 түбірлерінің көбейтіндісі", "−10", "10", "3", "−3"], ["8.2.2.4", "x² − 12x + 35 = 0", "5; 7", "−7; −5", "1; 35", "4; 8"], ["8.2.2.4", "Түбірлері 2 және 6 болатын теңдеу", "x² − 8x + 12 = 0", "x² + 8x + 12 = 0", "x² − 12x + 8 = 0", "x² − 4x + 12 = 0"], ["8.2.2.4", "x² + px − 18 = 0 теңдеуінің бір түбірі 3. Екіншісі?", "−6", "6", "−3", "15"], ["8.2.1.1", "Қай сан x² − 3x − 4 үшмүшесінің түбірі?", "4", "−4", "3", "1"], ["8.2.1.1", "x² + x − 12 үшмүшесінің түбірлері", "−4; 3", "−3; 4", "3; 4", "−6; 2"], ["8.2.1.2", "x² + 10x + 25 = ?", "(x + 5)²", "(x − 5)²", "(x + 25)²", "(x + 5)(x − 5)"], ["8.2.1.2", "x² − 4x + 7 = ?", "(x − 2)² + 3", "(x − 2)² + 7", "(x − 4)² + 3", "(x + 2)² + 3"], ["8.2.1.2", "x² + 6x + 5 = ?", "(x + 3)² − 4", "(x + 3)² + 5", "(x + 3)² + 4", "(x + 6)² − 4"], ["8.2.1.3", "x² − 5x + 6 = ?", "(x − 2)(x − 3)", "(x + 2)(x + 3)", "(x − 1)(x − 6)", "(x + 1)(x − 6)"], ["8.2.1.3", "3x² − 3x − 6 = ?", "3(x − 2)(x + 1)", "(x − 2)(x + 1)", "3(x + 2)(x − 1)", "3(x − 3)(x + 2)"], ["8.2.2.5", "x² − 4|x| = 0", "0; ±4", "0; 4", "±4", "4"], ["8.2.2.5", "x² − |x| − 6 = 0", "±3", "−2; 3", "±2; ±3", "3"], ["8.2.2.5", "x² + 3|x| + 2 = 0", "түбірі жоқ", "±1; ±2", "−2; −1", "1; 2"], ["8.2.2.5", "|x² − 3x| − 4 = 0", "−1; 4", "−4; 1", "±1; ±4", "түбірі жоқ"], ["8.2.2.6", "{x² − 9|x − 3} = 0", "−3", "3", "±3", "түбірі жоқ"], ["8.2.2.6", "{6|x} = x − 1", "−2; 3", "−3; 2", "3", "1; 6"], ["8.2.2.6", "{x² − x|x + 2} = {6|x + 2}", "3", "−2; 3", "−2", "түбірі жоқ"], ["8.2.2.6", "{x + 1|x − 2} = 5 теңдеуінде x қандай мән қабылдай алмайды?", "2", "−1", "5", "0"], ["8.2.2.7", "x⁴ − 5x² + 4 = 0", "±1; ±2", "1; 4", "±1; ±4", "1; 2"], ["8.2.2.7", "x⁴ − 8x² − 9 = 0", "±3", "±1; ±3", "−1; 9", "±9"], ["8.2.2.7", "x³ − 4x = 0", "0; ±2", "±2", "0; 2", "0; 4"], ["8.2.2.7", "x⁴ + 3x² + 2 = 0", "түбірі жоқ", "±1; ±2", "−2; −1", "1; 2"], ["8.2.2.7", "x⁴ − 7x² + 12 = 0 теңдеуіне қай алмастыру тиімді?", "t = x²", "t = x⁴", "t = 7x", "t = √x"]]};
+const $=(s,r=document)=>r.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const M=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\{([^{}]*?)\|([^{}]*)\}/g,'<span class="f"><span>$1</span><span>$2</span></span>');
+const E=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='kvadrat-saiys-v1',fresh=()=>({n:2,names:['1-топ','2-топ','3-топ','4-топ'],sc:[0,0,0,0],w:[],j:[]});
+let S=fresh();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const col=i=>`--c:var(--t${i})`;
+let stops=[];const onLeave=f=>stops.push(f),leave=()=>{stops.forEach(f=>f());stops=[];if(dlg.open)dlg.close()};
+let AC,sound=true;
+function beep(f,d=.12,t='triangle',at=0){if(!sound)return;try{AC=AC||new (window.AudioContext||webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+at;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.12,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const good=()=>{beep(660);beep(880,.18,'triangle',.1)},bad=()=>beep(170,.25,'sawtooth'),fan=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.3,'triangle',i*.14));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function teams(){$('#teams').innerHTML=S.names.slice(0,S.n).map((n,i)=>`<div class="tm" style="${col(i)}"><b>${E(n)}</b><output>${S.sc[i]}</output><button data-d="-5" data-i="${i}" aria-label="${E(n)}: 5 ұпай азайту">−</button><button data-d="5" data-i="${i}" aria-label="${E(n)}: 5 ұпай қосу">+</button></div>`).join('')}
+function add(i,d){S.sc[i]=Math.max(0,S.sc[i]+d);save();teams()}
+$('#teams').onclick=e=>{const b=e.target.closest('button');if(b)add(+b.dataset.i,+b.dataset.d)};
+$('#home').onclick=()=>home();
+$('#snd').onclick=e=>{sound=!sound;e.target.textContent='Дыбыс: '+(sound?'қосулы':'өшірулі');e.target.setAttribute('aria-pressed',sound)};
+function timer(el,sec,end){let t=sec;const p=()=>{el.textContent=t+' с';el.classList.toggle('low',t<=5)};p();const h=setInterval(()=>{t--;p();if(t<=5&&t>0)beep(440,.06);if(t<=0){clearInterval(h);end&&end()}},1000);onLeave(()=>clearInterval(h));return()=>clearInterval(h)}
+const awards=p=>S.names.slice(0,S.n).map((n,i)=>`<button class="tb" style="${col(i)}" data-aw="${i}">${E(n)} +${p}</button>`).join('')+'<button data-aw="-1">Ешкім</button>';
+
+const HAT='<path d="M-14 -27Q-8 -46 12 -44L17 -36Q8 -38 13 -27Z" fill="#d6262f" stroke="#1c2b4a" stroke-width="1.5"/><rect x="-16" y="-31" width="32" height="7" rx="3.5" fill="#fff" stroke="#1c2b4a" stroke-width="1.2"/><circle cx="17" cy="-36" r="4.5" fill="#fff" stroke="#1c2b4a" stroke-width="1.2"/>';
+const TREE='<g stroke="#0d3d22" stroke-width="1.5" stroke-linejoin="round"><rect x="-4" y="-10" width="8" height="10" fill="#7a4a22"/><path d="M0 -58L15 -38H8L20 -23H12L25 -8H-25L-12 -23H-20L-8 -38H-15Z" fill="#2a9455"/></g><path d="M0 -70l3 7 7 .6-5.400 4.800 1.700 7L0 -54l-6.300 3.400 1.700-7L-10 -62.400l7-.6z" fill="#f2c14e"/><g fill="#e0393f"><circle cx="-7" cy="-30" r="2.600"/><circle cx="12" cy="-13" r="2.600"/></g><g fill="#f2c14e"><circle cx="6" cy="-27" r="2.600"/><circle cx="-13" cy="-13" r="2.600"/><circle cx="1" cy="-43" r="2.300"/></g>';
+const ART=[
+`<svg viewBox="0 0 160 100" aria-hidden="true"><g transform="translate(80 52)" stroke="#1c2b4a" stroke-width="2">${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4,b=a+Math.PI/4,r=42;return`<path d="M0 0L${r*Math.cos(a)} ${r*Math.sin(a)}A${r} ${r} 0 0 1 ${r*Math.cos(b)} ${r*Math.sin(b)}Z" fill="${['#b3202c','#f2c14e','#1b6b3f','#fff'][i%4]}"/>`}).join('')}<circle r="10" fill="#1c2b4a"/></g><path d="M72 2h16l-8 16z" fill="#c8323c"/></svg>`,
+`<svg viewBox="0 0 160 100" aria-hidden="true"><g fill="#1c2b4a"><rect x="4" y="82" width="36" height="8" rx="3"/><rect x="48" y="66" width="32" height="8" rx="3"/><rect x="88" y="48" width="30" height="8" rx="3"/><rect x="124" y="32" width="32" height="8" rx="3"/></g><g transform="translate(140 32) scale(.46)">${TREE}</g><g transform="translate(64 66) scale(.8)"><rect x="-13" y="-27" width="26" height="26" rx="8" fill="#1f5fbf"/>${HAT}</g><g transform="translate(22 82) scale(.8)"><rect x="-13" y="-27" width="26" height="26" rx="8" fill="#1b6b3f"/>${HAT}</g></svg>`,
+`<svg viewBox="0 0 160 100" aria-hidden="true">${[0,1,2,3].map(c=>[0,1,2].map(r=>`<rect x="${8+c*37}" y="${6+r*31}" width="32" height="26" rx="4" fill="${r?'#fff':'#1c2b4a'}" stroke="#1c2b4a" stroke-width="2"/>${r?`<text x="${24+c*37}" y="${24+r*31}" text-anchor="middle" font-size="14" font-weight="800" fill="#1c2b4a">${r*10}</text>`:''}`).join('')).join('')}</svg>`,
+`<svg viewBox="0 0 160 100" aria-hidden="true"><path d="M20 56H140" stroke="#d6262f" stroke-width="7"/><path d="M20 56H140" stroke="#fff" stroke-width="7" stroke-dasharray="7 7"/><g transform="translate(30 71) scale(1.1)"><rect x="-13" y="-27" width="26" height="26" rx="8" fill="#1f5fbf"/>${HAT}</g><g transform="translate(130 71) scale(-1.1 1.1)"><rect x="-13" y="-27" width="26" height="26" rx="8" fill="#1b6b3f"/>${HAT}</g><path d="M80 50v24l-10-8" fill="#c8323c" stroke="#c8323c" stroke-width="3"/><path d="M10 72H150" stroke="#1c2b4a" stroke-width="3"/></svg>`];
+function home(){leave();
+ app.innerHTML=`<h1>Жаңа жылдық сайыс: квадрат теңдеулер</h1><p>8-сынып, алгебра. Топ санын таңдап, атауларын жазыңыз. Ұпайлар барлық ойында бірге жиналады.</p>
+ <div class="setup"><label>Топ саны<select id="n">${[2,3,4].map(k=>`<option ${k==S.n?'selected':''}>${k}</option>`).join('')}</select></label>
+ ${S.names.slice(0,S.n).map((n,i)=>`<label style="${col(i)}">${i+1}-топтың атауы<input data-n="${i}" maxlength="16" value="${E(n)}"></label>`).join('')}
+ <button id="rst">Жаңа сайыс бастау</button></div>
+ <div class="games">
+ <button data-g="wheel">${ART[0]}<strong>Сәттілік дөңгелегі</strong><span>16 теория сұрағы және 2 бонус. Дұрыс жауап: 10 ұпай.</span></button>
+ <button data-g="run">${ART[1]}<strong>Платформа жарысы</strong><span>Екі топ қатар ойнайды. Дұрыс жауап берген кейіпкер келесі платформаға секіреді.</span></button>
+ <button data-g="board">${ART[2]}<strong>Өз ойыным</strong><span>6 тақырып, 24 есеп. Құны 10–40 ұпай.</span></button>
+ <button data-g="tug">${ART[3]}<strong>Арқан тартыс</strong><span>Екі топ жылдамдыққа жарысады. Дұрыс жауап арқанды өзіне тартады.</span></button></div>`;
+ $('#n').onchange=e=>{S.n=+e.target.value;save();teams();home()};
+ app.querySelectorAll('[data-n]').forEach(x=>x.oninput=()=>{S.names[x.dataset.n]=x.value.trim()||(+x.dataset.n+1)+'-топ';save();teams()});
+ let armed=0;$('#rst').onclick=e=>{if(!armed){armed=1;e.target.textContent='Ұпайлар өшеді. Растау үшін қайта басыңыз';return}const k=S;S=fresh();S.n=k.n;S.names=k.names;save();teams();home()};
+ app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>({wheel,board,run:()=>duel('run'),tug:()=>duel('tug')})[b.dataset.g]());
+}
+/* ---- Дөңгелек ---- */
+const SEC=[...Array(18)].map((_,i)=>i==8||i==17?{b:1}:{k:i>8?i-1:i});
+function wheel(){leave();let ang=0,busy=false;const step=20,pal=['#b3202c','#ffffff','#1b6b3f','#f2c14e','#1f4f8f','#fbe9d0'],dark=[1,0,1,0,1,0];
+ app.innerHTML=`<div class="two"><div id="wheelbox"><svg id="wheel" viewBox="-104 -104 208 208" role="img" aria-label="Сұрақтар дөңгелегі"></svg><div id="ptr"></div><button id="spin" class="main">Айналдыр</button></div><div class="panel" id="wp" aria-live="polite"></div></div>`;
+ const w=$('#wheel'),P=(r,d)=>[r*Math.sin(d*Math.PI/180),-r*Math.cos(d*Math.PI/180)].map(v=>v.toFixed(2)).join(' ');
+ const draw=()=>w.innerHTML=SEC.map((s,i)=>{const u=S.w.includes(i),c=i%6;return`<g><path d="M0 0L${P(100,i*step)}A100 100 0 0 1 ${P(100,(i+1)*step)}Z" fill="${u?'#d5dce7':s.b?'#6a2c86':pal[c]}" stroke="#1c2b4a" stroke-width="1.5"/><text transform="rotate(${i*step+10}) translate(0 -78)" text-anchor="middle" dominant-baseline="middle" font-size="${s.b?17:14}" font-weight="800" fill="${u?'#8b96a8':s.b||dark[c]?'#fff':'#1c2b4a'}">${s.b?'★':s.k+1}</text></g>`}).join('')+'<circle r="100" fill="none" stroke="#1b6b3f" stroke-width="7"/>'+[...Array(36)].map((_,i)=>`<circle cx="${100*Math.cos(i*Math.PI/18)}" cy="${100*Math.sin(i*Math.PI/18)}" r="2.6" fill="${['#f2c14e','#fff','#ff6b6b'][i%3]}"/>`).join('');
+ const idle=()=>{const left=18-S.w.length;$('#wp').innerHTML=left?`<h2>Кезекті топ дөңгелекті айналдырады</h2><p>Қалған сектор: ${left}. Жауап беруге 30 секунд беріледі. Топ жауап бере алмаса, сұрақ келесі топқа өтеді.</p>`:`<h2>Барлық сұраққа жауап берілді</h2><button class="main" id="again">Дөңгелекті қайта толтыру</button>`;$('#spin').disabled=!left;const a=$('#again');if(a)a.onclick=()=>{S.w=[];save();draw();idle()}};
+ draw();idle();
+ $('#spin').onclick=()=>{if(busy)return;busy=true;$('#spin').disabled=true;
+  const free=SEC.map((_,i)=>i).filter(i=>!S.w.includes(i)),t=free[Math.random()*free.length|0];
+  const goal=360-(t*step+step/2)+(Math.random()*12-6);ang+=360*5+((goal-ang%360)+360)%360;w.style.transform=`rotate(${ang}deg)`;
+  const red=matchMedia('(prefers-reduced-motion:reduce)').matches,D=red?450:4650;$('#wp').innerHTML='<h2>Дөңгелек айналып жатыр…</h2>';
+  if(!red)for(let k=0,at=0;k<26;k++){beep(900,.03,'square',at);at+=.05+k*k*.00045}
+  const h=setTimeout(()=>{busy=false;S.w.push(t);save();show(SEC[t])},D);onLeave(()=>clearTimeout(h))};
+ function show(s){const pts=s.b?5:10,q=s.b?null:DATA.W[s.k];let stop=()=>{};
+  if(s.b){fan();$('#wp').innerHTML=`<h2>Бонус!</h2><p class="q">Топқа 5 ұпай беріледі және дөңгелекті тағы бір рет айналдырады.</p><div class="row">${awards(5)}</div>`}
+  else{$('#wp').innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">${s.k+1}-сұрақ</h2><span class="clock"></span></div><p class="q math">${M(q[1])}</p><p class="a math" hidden>${M(q[2])}</p><div class="row"><button class="main" id="ans">Жауабын көрсету</button></div><p style="color:var(--mut)">Дұрыс жауап берген топқа ұпай беріңіз:</p><div class="row">${awards(10)}</div>`;
+   stop=timer($('#wp .clock'),30,()=>{bad()});$('#ans').onclick=e=>{stop();$('#wp .a').hidden=false;e.target.hidden=true}}
+  $('#wp').querySelectorAll('[data-aw]').forEach(b=>b.onclick=()=>{stop();const i=+b.dataset.aw;if(i>=0){add(i,pts);good()}draw();idle()})}
+}
+/* ---- Өз ойыным ---- */
+function board(){leave();
+ const draw=()=>{app.innerHTML=`<div class="board">${DATA.J.map(c=>`<div>${c[0]}</div>`).join('')}${[0,1,2,3].map(r=>DATA.J.map((c,k)=>`<button data-c="${k}" data-r="${r}" aria-label="${c[0]}, ${(r+1)*10} ұпай" ${S.j.includes(k*4+r)?'disabled':''}>${(r+1)*10}</button>`).join('')).join('')}</div>${S.j.length==24?'<p id="msg">Барлық есеп шешілді.</p>':''}`;
+  app.querySelectorAll('.board button').forEach(b=>b.onclick=()=>open(+b.dataset.c,+b.dataset.r))};
+ function open(k,r){const c=DATA.J[k],q=c[2][r],p=(r+1)*10,eq=/^[^а-яәіңғүұқөһ]*=[^а-яәіңғүұқөһ]*$/i.test(q[0]);
+  dlg.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">${c[0]}, ${p} ұпай</h2><span class="clock"></span></div>${eq?'<p>Теңдеуді шешіңіз:</p>':''}<p class="q math">${M(q[0])}</p><p class="a math" hidden>${M(q[1])}</p><div class="row"><button class="main" id="ans">Жауабын көрсету</button><button id="back">Тақтаға қайту</button></div><p style="color:var(--mut)">Дұрыс жауап берген топқа ұпай беріңіз:</p><div class="row">${awards(p)}</div>`;
+  dlg.showModal();const stop=timer($('.clock',dlg),30+r*20,()=>bad());dlg.onclose=stop;
+  $('#ans',dlg).onclick=e=>{stop();$('.a',dlg).hidden=false;e.target.hidden=true};$('#back',dlg).onclick=()=>dlg.close();
+  dlg.querySelectorAll('[data-aw]').forEach(b=>b.onclick=()=>{const i=+b.dataset.aw;if(i>=0){add(i,p);good()}S.j.push(k*4+r);save();dlg.close();draw()})}
+ draw()}
+/* ---- Қатар ойнайтын екі ойын ---- */
+function duel(kind){leave();const run=kind=='run',GOAL=run?8:5,PRIZE=30;let pair=[0,1];
+ const opt=s=>S.names.slice(0,S.n).map((n,i)=>`<option value="${i}" ${i==s?'selected':''}>${E(n)}</option>`).join('');
+ app.innerHTML=`<div class="panel" style="margin:auto;max-width:900px"><h1>${run?'Платформа жарысы':'Арқан тартыс'}</h1>
+ <p>${run?'Әр дұрыс жауап кейіпкерді келесі платформаға секіртеді. Шыршаға бірінші жеткен топ жеңеді.':'Әр дұрыс жауап арқанды бір қадам тартады. Арқанды 5 қадам тартқан топ жеңеді. 3 минутта арқан кімнің жағында болса, сол жеңімпаз.'} Қате жауап берген топ 3 секунд күтеді. Жеңімпазға 30 ұпай.</p>
+ <p>Тақтада түртіңіз немесе пернетақтаны қолданыңыз: сол жақ топ 1, 2, 3, 4; оң жақ топ 7, 8, 9, 0.</p>
+ <div class="setup"><label>Сол жақта<select id="p0">${opt(0)}</select></label><label>Оң жақта<select id="p1">${opt(1)}</select></label><button class="main" id="go">Бастау</button></div><p id="msg" role="alert"></p></div>`;
+ $('#go').onclick=()=>{pair=[+$('#p0').value,+$('#p1').value];if(pair[0]==pair[1]){$('#msg').textContent='Екі түрлі топты таңдаңыз.';return}play()};
+ function hero(c){return`<g><rect x="-13" y="-30" width="26" height="26" rx="8" fill="var(--t${c})" stroke="#1c2b4a" stroke-width="2"/><circle cx="-4" cy="-20" r="3.4" fill="#fff"/><circle cx="6" cy="-20" r="3.4" fill="#fff"/><circle cx="-3" cy="-20" r="1.6"/><circle cx="7" cy="-20" r="1.6"/><path d="M-7 -4V0M7 -4V0" stroke="#1c2b4a" stroke-width="4"/>${HAT}</g>`}
+ const STARS=[...Array(26)].map((_,i)=>`<circle cx="${(i*137+40)%1000}" cy="${(i*53)%150+6}" r="${i%3*.6+1}" fill="#fff" opacity=".8"/>`).join('');
+ const pos=(l,k)=>[60+k*110,(l?288:138)-[0,22,8,34,14,40,20,46,30][k]];
+ function scene(){if(run)return`<svg id="scene" viewBox="0 0 1000 310" role="img" aria-label="Екі топтың платформалары">${STARS}${[0,1].map(l=>[...Array(9)].map((_,k)=>{const[x,y]=pos(l,k);return`<rect x="${x-38}" y="${y+2}" width="76" height="17" rx="5" fill="${k==8?'#f2c14e':'#a9d3f2'}" stroke="#1c2b4a"/><path d="M${x-40} ${y+5}q0-6 8-6h64q8 0 8 6q-5 5-10 0q-6 5-12 0q-7 5-14 0q-6 5-12 0q-7 5-14 0q-6 4-10 0q-4 4-8 0z" fill="#fff"/><text x="${x}" y="${y+17}" font-size="12" fill="#1c2b4a" text-anchor="middle" font-weight="700">${k==8?'мәре':k||'старт'}</text>`}).join('')+`<g transform="translate(${pos(l,8)[0]+22} ${pos(l,8)[1]})">${TREE}</g><g class="hero" id="h${l}">${hero(pair[l])}</g>`).join('')}<path d="M0 155H1000" stroke="#b9c6d9" stroke-width="2" stroke-dasharray="8 8"/></svg>`;
+  const man=(x,c,d)=>`<g transform="translate(${x} 190) scale(${d*1.7} 1.7)">${hero(c)}<path d="M10 -14L26 -18" stroke="#1c2b4a" stroke-width="4"/></g>`;
+  return`<svg id="scene" viewBox="0 0 1000 260" role="img" aria-label="Арқан тартыс алаңы">${STARS}<g transform="translate(60 196) scale(1.7)">${TREE}</g><g transform="translate(940 196) scale(1.7)">${TREE}</g><path d="M-600 196Q200 182 500 192T1600 194V300H-600Z" fill="#eef6ff"/>${[-5,5].map(k=>`<path d="M${500+k*36} 60V192" stroke="#f2c14e" stroke-width="4" stroke-dasharray="10 7"/>`).join('')}<path d="M500 90V192" stroke="#b9c6d9" stroke-width="3"/><g id="rope"><path d="M190 160H810" stroke="#d6262f" stroke-width="10"/><path d="M190 160H810" stroke="#fff" stroke-width="10" stroke-dasharray="14 14"/><path d="M500 160v34l-16-12v-22z" fill="#c8323c"/>${[300,225,150].map(x=>man(x,pair[0],1)).join('')}${[700,775,850].map(x=>man(x,pair[1],-1)).join('')}</g><text x="500" y="44" text-anchor="middle" font-size="38" font-weight="800" fill="#fff" id="tt">3:00</text></svg>`}
+ function play(){leave();let over=false,pull=0;const pl=pair.map(()=>({k:0,q:[],lock:false}));
+  app.innerHTML=scene()+`<div class="duel">${pair.map((t,l)=>`<section class="side" style="${col(t)}" data-l="${l}"><h3><span>${E(S.names[t])}</span><span class="st"></span></h3><div class="q math"><span></span></div><div class="opts math"></div></section>`).join('')}</div>`;
+  const side=l=>$(`.side[data-l="${l}"]`),tm=[];onLeave(()=>tm.forEach(clearTimeout));
+  const upd=l=>{if(run){const[x,y]=pos(l,pl[l].k);$('#h'+l).style.transform=`translate(${x}px,${y}px)`;$('.st',side(l)).textContent=pl[l].k+' / '+GOAL}else{$('#rope').style.transform=`translateX(${pull*36}px)`;[0,1].forEach(i=>$('.st',side(i)).textContent=Math.max(0,i?pull:-pull)+' / '+GOAL)}};
+  function next(l){const p=pl[l];if(over)return;if(!p.q.length)p.q=shuf(DATA.Q);const q=p.q.pop();p.ok=q[2];p.o=shuf(q.slice(2));p.lock=false;
+   $('.q span',side(l)).innerHTML=M(q[1]);$('.opts',side(l)).innerHTML=p.o.map((o,i)=>`<button data-o="${i}"><kbd>${l?[7,8,9,0][i]:i+1}</kbd><span>${M(o)}</span></button>`).join('')}
+  function pick(l,i){const p=pl[l];if(over||p.lock)return;p.lock=true;const b=[...side(l).querySelectorAll('.opts button')],ok=p.o[i]==p.ok;b.forEach(x=>x.disabled=true);b[i].classList.add(ok?'good':'bad');
+   if(ok){good();if(run){p.k++;const h=$('#h'+l).firstElementChild;h.classList.add('hop');tm.push(setTimeout(()=>h.classList.remove('hop'),560))}else pull+=l?1:-1;upd(l);if(run?p.k>=GOAL:Math.abs(pull)>=GOAL)return win(l);tm.push(setTimeout(()=>next(l),650))}
+   else{bad();b[p.o.indexOf(p.ok)].classList.add('good');if(run){const h=$('#h'+l).firstElementChild;h.classList.add('shake');tm.push(setTimeout(()=>h.classList.remove('shake'),450))}tm.push(setTimeout(()=>next(l),3000))}}
+  function win(l){if(over)return;over=true;const t=l<0?-1:pair[l];if(t>=0)add(t,PRIZE);fan();tm.push(setTimeout(()=>{dlg.innerHTML=`<h1>${t<0?'Тең түсті!':E(S.names[t])+' жеңді!'}</h1><p>${t<0?'Арқан ортада қалды, ұпай берілмейді.':'Топқа 30 ұпай қосылды. Жаңа жыл құтты болсын!'}</p><div class="row"><button class="main" id="re">Қайта ойнау</button><button id="ex">Ойындар тізімі</button></div>`;dlg.onclose=null;dlg.showModal();$('#re').onclick=()=>duel(kind);$('#ex').onclick=home},800))}
+  app.querySelectorAll('.side').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)pick(+s.dataset.l,+b.dataset.o)}));
+  const key=e=>{if(e.repeat||dlg.open)return;const a='1234'.indexOf(e.key),b='7890'.indexOf(e.key);if(a>=0)pick(0,a);else if(b>=0)pick(1,b)};addEventListener('keydown',key);onLeave(()=>removeEventListener('keydown',key));
+  if(!run){let t=180;const h=setInterval(()=>{if(over)return clearInterval(h);t--;$('#tt').textContent=(t/60|0)+':'+String(t%60).padStart(2,'0');if(t<=0){clearInterval(h);win(pull<0?0:pull>0?1:-1)}},1000);onLeave(()=>clearInterval(h))}
+  [0,1].forEach(l=>{upd(l);next(l)})}
+}
+{const g=on=>'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="34"><path d="M0 1Q60 24 120 1T240 1" fill="none"/><path d="M0 1Q60 22 120 1Q180 22 240 1" fill="none" stroke="#1b6b3f" stroke-width="3"/>${[[20,7],[60,12],[100,7],[140,7],[180,12],[220,7]].map(([x,y],i)=>`<rect x="${x-3}" y="${y-1}" width="6" height="5" fill="#f2c14e"/><ellipse cx="${x}" cy="${y+11}" rx="6" ry="8" fill="${(on?['#fff0b8','#ffb3b3','#b9f5cf']:['#f2c14e','#e0393f','#2fa866'])[i%3]}"/>`).join('')}</svg>`)+'")';
+$('#gar').style.backgroundImage=g(0);$('#gar2').style.backgroundImage=g(1);
+$('#snow').innerHTML=[...Array(38)].map(()=>{const s=3+Math.random()*6,d=9+Math.random()*12;return`<i style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${d}s;animation-delay:-${Math.random()*d}s"></i>`}).join('')}
+/* ---- Әуен: халықтық / авторлық құқығы еркін әуендер ---- */
+const SONGS=[
+{bpm:176,bar:4,n:'D4 B4 A4 G4|D4:3 D4:.5 D4:.5|D4 B4 A4 G4|E4:4|E4 C5 B4 A4|F#4:4|D5 D5 C5 A4|B4:4|D4 B4 A4 G4|D4:4|D4 B4 A4 G4|E4:3 E4|E4 C5 B4 A4|D5 D5 D5 D5|E5 D5 C5 A4|G4:2 D5:2|B4 B4 B4:2|B4 B4 B4:2|B4 D5 G4:1.5 A4:.5|B4:4|C5 C5 C5:1.5 C5:.5|C5 B4 B4 B4:.5 B4:.5|B4 A4 A4 B4|A4:2 D5:2|B4 B4 B4:2|B4 B4 B4:2|B4 D5 G4:1.5 A4:.5|B4:4|C5 C5 C5:1.5 C5:.5|C5 B4 B4 B4:.5 B4:.5|D5 D5 C5 A4|G4:4',c:'G G G C C D D G G G G C C D D G G G G G C G A D G G G G C G D G'},
+{bpm:150,bar:3,n:'R:2 D4|G4 G4:.5 A4:.5 G4:.5 F#4:.5|E4 E4 E4|A4 A4:.5 B4:.5 A4:.5 G4:.5|F#4 D4 D4|B4 B4:.5 C5:.5 B4:.5 A4:.5|G4 E4 D4:.5 D4:.5|E4 A4 F#4|G4:2 D4|G4 G4 G4|F#4:2 F#4|G4 F#4 E4|D4:2 A4|B4 A4:.5 A4:.5 G4:.5 G4:.5|D5 D4 D4:.5 D4:.5|E4 A4 F#4|G4:3',c:'G G C A D B Em D G G D A D G G D G'}];
+const CH={G:'G2 B3 D4',C:'C3 C4 E4',D:'D3 A3 F#4',A:'A2 A3 C#4',B:'B2 B3 D#4',Em:'E3 B3 E4'};
+const HZ=s=>{const m=/^([A-G])(#?)(\d)$/.exec(s);return 440*2**(({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]?1:0)-9+(m[3]-4)*12)/12)};
+const MK='kvadrat-auen-v1';let MU={on:true,v:30};try{MU=Object.assign(MU,JSON.parse(localStorage.getItem(MK)||'{}'))}catch(e){}
+let mg=null,mEv=[],mi=0,mt=0,song=0,mOn=false;
+SONGS.forEach(s=>{const q=60/s.bpm;s.ev=[];s.bars=s.n.split('|').map((b,k)=>{let t=0;b.trim().split(' ').forEach(x=>{const[p,d]=x.split(':'),l=+(d||1);if(p!='R')s.ev.push([(k*s.bar+t)*q,HZ(p),l*q,.5]);t+=l});const c=CH[s.c.split(' ')[k]].split(' ').map(HZ);s.ev.push([k*s.bar*q,c[0],q*2,.32]);for(let j=1;j<s.bar;j++)c.slice(1).forEach(f=>s.ev.push([(k*s.bar+j)*q,f,q*.9,.09]));return t});s.ev.sort((a,b)=>a[0]-b[0]);s.len=(s.bars.length*s.bar+s.bar)*q});
+function bell(t,f,d,g){[[1,1],[2,.28],[4.02,.1]].forEach(([k,a])=>{const o=AC.createOscillator(),e=AC.createGain(),L=Math.max(.35,d*1.5)/(k>2?2:1);o.frequency.value=f*2*k/(f<220?2:1);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(g*a,t+.008);e.gain.exponentialRampToValueAtTime(.0008,t+L);o.connect(e).connect(mg);o.start(t);o.stop(t+L+.02)})}
+function mTick(){if(!mOn||!AC||AC.state!='running')return;const now=AC.currentTime;if(document.hidden){mg.gain.setTargetAtTime(0,now,.1);return}mVol();
+ if(mt+(SONGS[song].ev[mi]||[0])[0]<now-.3)mt=now+.1-(SONGS[song].ev[mi]||[0])[0];
+ for(;;){const s=SONGS[song];if(mi>=s.ev.length){mt+=s.len;mi=0;song=(song+1)%SONGS.length;continue}const e=s.ev[mi];if(mt+e[0]>now+.6)break;bell(Math.max(now,mt+e[0]),e[1],e[2],e[3]);mi++}}
+const mVol=()=>{if(mg)mg.gain.setTargetAtTime(mOn?(MU.v/100)**1.6*.8:0,AC.currentTime,.06)};
+function mStart(){if(!MU.on)return;try{AC=AC||new (window.AudioContext||webkitAudioContext)();if(AC.state!='running')AC.resume();if(!mg){mg=AC.createGain();mg.gain.value=0;const c=AC.createDynamicsCompressor();mg.connect(c).connect(AC.destination)}if(!mOn){mOn=true;mt=AC.currentTime+.15-(SONGS[song].ev[mi]||[0])[0]}mVol()}catch(e){}}
+function mUI(){$('#mus').textContent='Әуен: '+(MU.on?'қосулы':'өшірулі');$('#mus').setAttribute('aria-pressed',MU.on);$('#mv').textContent=MU.v+'%';$('#mdn').disabled=MU.v<=0;$('#mup').disabled=MU.v>=100;try{localStorage.setItem(MK,JSON.stringify(MU))}catch(e){}}
+$('#mus').onclick=()=>{if(MU.on){MU.on=false;mOn=false;mVol()}else{MU.on=true;if(!MU.v)MU.v=30;mStart()}mUI()};
+const mStep=d=>{MU.v=Math.min(100,Math.max(0,MU.v+d));if(d>0&&!MU.on)MU.on=true;mStart();mUI()};
+$('#mdn').onclick=()=>mStep(-10);$('#mup').onclick=()=>mStep(10);
+setInterval(mTick,120);mUI();
+/* браузер дыбысты тек алғашқы басудан кейін рұқсат етеді */
+const mFirst=e=>{if(!(e.target.closest&&e.target.closest('#mus')))mStart();else if(!mOn&&MU.on){e.stopPropagation();mStart()}['click','keydown'].forEach(k=>removeEventListener(k,mFirst,true))};
+['click','keydown'].forEach(k=>addEventListener(k,mFirst,true));
+teams();home();
+</script></body></html>
